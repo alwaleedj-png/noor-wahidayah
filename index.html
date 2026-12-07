@@ -13,66 +13,133 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4efe5;color:#263b30}
-header{background:#294b3b;color:white;text-align:center;padding:22px 58px;position:relative}
+:root{
+ --bg:#f4efe5;
+ --surface:#ffffff;
+ --soft:#e5eadf;
+ --soft-alt:#edf2e9;
+ --primary:#294b3b;
+ --accent:#315b45;
+ --text:#263b30;
+ --muted:#65746a;
+ --border:#d7dfd3;
+ --shadow:0 3px 12px #00000010;
+}
+body.calm-dark{
+ --bg:#16201c;
+ --surface:#1f2d27;
+ --soft:#25362f;
+ --soft-alt:#293c34;
+ --primary:#13211b;
+ --accent:#4e8c6b;
+ --text:#e8efe9;
+ --muted:#adc0b4;
+ --border:#354b41;
+ --shadow:0 4px 16px #00000040;
+}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);transition:background .2s,color .2s}
+header{background:var(--primary);color:white;text-align:center;padding:22px 58px;position:relative}
 header h1{margin:0 0 7px}
 header p{margin:5px 0}
 button,select,input{font:inherit}
 .page{display:none;max-width:1100px;margin:auto;padding:22px 14px;min-height:65vh}
 .page.active{display:block}
-.hero{background:#e5eadf;border-radius:15px;text-align:center;padding:35px 15px;margin-bottom:22px}
-.hero h2,.section-title{color:#294b3b}
+.hero{background:var(--soft);border-radius:15px;text-align:center;padding:35px 15px;margin-bottom:22px}
+.hero h2,.section-title{color:var(--text)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.home-card,.mistake-card,.hadith-card,.info-card,.surah-card,.scholar-card{background:white;border-radius:12px;padding:18px;box-shadow:0 3px 12px #00000010}
+.home-card,.mistake-card,.hadith-card,.info-card,.surah-card,.scholar-card,.quiz-card{background:var(--surface);border-radius:12px;padding:18px;box-shadow:var(--shadow);border:1px solid transparent}
+body.calm-dark .home-card,body.calm-dark .mistake-card,body.calm-dark .hadith-card,body.calm-dark .info-card,body.calm-dark .surah-card,body.calm-dark .scholar-card,body.calm-dark .quiz-card,body.calm-dark .quran-main{border-color:var(--border)}
 .home-card{text-align:center;cursor:pointer;transition:.2s}
 .home-card:hover{transform:translateY(-3px)}
-.home-card h3,.mistake-card h3,.hadith-card h3,.info-card h3{color:#315b45}
+.home-card h3,.mistake-card h3,.hadith-card h3,.info-card h3{color:var(--accent)}
 .section-title{text-align:center;margin:10px 0 22px}
-input,select{padding:11px;border:1px solid #c9c9c9;border-radius:8px;background:white;max-width:100%}
+input,select{padding:11px;border:1px solid #c9c9c9;border-radius:8px;background:var(--surface);color:var(--text);max-width:100%}
 .search{width:100%;margin-bottom:14px}
-.btn,.filter-btn{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;background:#315b45;color:white;margin:3px}
-.filter-btn{background:#e2e9df;color:#294b3b}
-.filter-btn.active{background:#315b45;color:white}
+.btn,.filter-btn{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;background:var(--accent);color:white;margin:3px}
+.filter-btn{background:var(--soft);color:var(--text)}
+.filter-btn.active{background:var(--accent);color:white}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .card-text{line-height:2}
-.tag{display:inline-block;background:#e4ecdf;color:#315b45;padding:5px 9px;border-radius:20px;font-size:12px;margin-bottom:8px}
+.tag{display:inline-block;background:var(--soft-alt);color:var(--accent);padding:5px 9px;border-radius:20px;font-size:12px;margin-bottom:8px}
 .quran-layout{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.7fr);gap:16px}
 .surah-list{display:grid;gap:8px;max-height:650px;overflow:auto}
 .surah-card{cursor:pointer;padding:12px}
-.surah-card:hover,.ayah-card:hover{background:#f0f5ed}
-.quran-main{background:white;border-radius:12px;padding:16px;min-width:0}
-.ayah-card{margin:10px 0;line-height:2.2;font-size:20px;cursor:pointer;border:1px solid #edf0e9;border-radius:10px;padding:13px;background:white}
-.ayah-number{display:inline-flex;border:1px solid #9aaa91;border-radius:50%;width:30px;height:30px;align-items:center;justify-content:center;font-size:13px;color:#315b45;margin:0 5px}
-.audio-panel{background:#edf2e9;padding:13px;border-radius:10px;margin:12px 0;min-width:0}
+.surah-card:hover,.ayah-card:hover{background:var(--soft-alt)}
+.quran-main{background:var(--surface);border-radius:12px;padding:16px;min-width:0;border:1px solid transparent}
+.ayah-card{margin:10px 0;line-height:2.2;font-size:20px;cursor:pointer;border:1px solid var(--border);border-radius:10px;padding:13px;background:var(--surface)}
+.ayah-number{display:inline-flex;border:1px solid #9aaa91;border-radius:50%;width:30px;height:30px;align-items:center;justify-content:center;font-size:13px;color:var(--accent);margin:0 5px}
+.audio-panel{background:var(--soft-alt);padding:13px;border-radius:10px;margin:12px 0;min-width:0}
 .audio-panel audio{width:100%;max-width:100%;margin-top:8px}
-.small{font-size:13px;color:#65746a}
+.small{font-size:13px;color:var(--muted)}
 .pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0}
 footer{background:#123d32;color:white;text-align:center;padding:22px 12px;line-height:2;margin-top:25px}
 footer a{color:#d9f0df}
-.notice{background:#fff4d9;border:1px solid #e7d59b;border-radius:9px;padding:12px;line-height:1.8;margin:12px 0}
-.empty{text-align:center;background:white;border-radius:10px;padding:20px;color:#667}
-.settings-wrap{position:absolute;top:12px;inset-inline-start:12px;z-index:10}.settings-button{border:0;border-radius:50%;width:42px;height:42px;background:#fff;color:#294b3b;font-size:22px;cursor:pointer}.language-box{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;background:#e5eadf;padding:12px;margin-top:8px;border-radius:0 0 12px 12px;box-shadow:0 4px 12px #0002}
-.language-box select{min-width:190px}.language-box{max-height:78vh;overflow:auto}.settings-section{width:100%;max-width:760px;margin:8px auto;padding:12px;background:#fff;border-radius:10px;text-align:right}.settings-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.settings-row label{display:flex;gap:7px;align-items:center}.settings-row input[type=number],.settings-row input[type=time]{width:145px}.prayer-next{max-width:1100px;margin:12px auto;padding:14px;background:#e5eadf;border-radius:12px;text-align:center}.prayer-next strong{color:#294b3b}.modal{position:fixed;inset:0;background:#0009;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}.modal-card{max-width:480px;background:white;border-radius:14px;padding:22px;text-align:center;line-height:1.9}.khatma-progress{height:12px;border-radius:20px;background:#e5eadf;overflow:hidden}.khatma-progress span{height:100%;display:block;width:0;background:#315b45}
+.notice{background:#fff4d9;color:#4a3b12;border:1px solid #e7d59b;border-radius:9px;padding:12px;line-height:1.8;margin:12px 0}
+.empty{text-align:center;background:var(--surface);border-radius:10px;padding:20px;color:var(--muted)}
+.settings-wrap{position:absolute;top:12px;inset-inline-start:12px;z-index:20}
+.settings-button{border:0;border-radius:50%;width:42px;height:42px;background:#fff;color:#294b3b;font-size:22px;cursor:pointer}
+.language-box{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;background:var(--soft);padding:12px;margin-top:8px;border-radius:0 0 12px 12px;box-shadow:0 4px 12px #0002;max-height:78vh;overflow:auto;min-width:260px}
+.language-box select{min-width:190px}
+.settings-section{width:100%;max-width:760px;margin:8px auto;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;text-align:right}
+.settings-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.settings-row label{display:flex;gap:7px;align-items:center}
+.settings-row input[type=number],.settings-row input[type=time]{width:145px}
+.prayer-next{max-width:1100px;margin:12px auto;padding:14px;background:var(--soft);border-radius:12px;text-align:center}
+.prayer-next strong{color:var(--accent)}
+.prayer-times-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:12px}
+.prayer-time-pill{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 6px;font-size:13px}
+.prayer-time-pill b{display:block;color:var(--accent);margin-bottom:3px}
+.modal{position:fixed;inset:0;background:#0009;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{max-width:480px;background:var(--surface);color:var(--text);border-radius:14px;padding:22px;text-align:center;line-height:1.9}
+.khatma-progress{height:12px;border-radius:20px;background:var(--soft);overflow:hidden}
+.khatma-progress span{height:100%;display:block;width:0;background:var(--accent)}
 .back-home{margin-bottom:14px}
-.reciter-box{display:flex;gap:15px;align-items:center;flex-wrap:wrap;background:#edf2e9;padding:14px;border-radius:12px;min-width:0}
+.reciter-box{display:flex;gap:15px;align-items:center;flex-wrap:wrap;background:var(--soft-alt);padding:14px;border-radius:12px;min-width:0}
 .reciter-photo{display:block;width:105px;height:105px;max-width:100%;border-radius:50%;object-fit:cover;border:3px solid #9aaa91;background:#dce7d8}
-.reciter-placeholder{width:105px;height:105px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#315b45;color:white;font-size:30px}
+.reciter-placeholder{width:105px;height:105px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:white;font-size:30px}
 .reciter-info{flex:1;min-width:180px}
 .reciter-info h3{margin:5px 0}
 .pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-.pill{background:#e2e9df;border-radius:20px;padding:9px 13px;color:#294b3b}
+.pill{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:9px 13px;color:var(--text)}
 #toggleSurah{min-width:145px}
 #toggleSurah.playing{background:#9b593f}
-.timer-box{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-weight:bold;color:#315b45}
+.timer-box{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-weight:bold;color:var(--accent)}
 .timer-track{height:7px;background:#d5dfd1;border-radius:10px;overflow:hidden;margin-top:8px}
-.timer-progress{height:100%;width:0;background:#315b45;transition:width .2s}
+.timer-progress{height:100%;width:0;background:var(--accent);transition:width .2s}
 .scholar-card{display:flex;flex-direction:column;gap:10px}
 .scholar-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.scholar-name{margin:0;color:#294b3b;font-size:18px;text-align:right;margin-inline-start:auto}
+.scholar-name{margin:0;color:var(--accent);font-size:18px;text-align:right;margin-inline-start:auto}
 .scholar-meta{margin:4px 0;line-height:1.85;font-size:14px}
-.scholar-meta strong{color:#315b45}
-.adhan-alert-banner{max-width:1100px;margin:10px auto;padding:12px 14px;background:#e8f3eb;border:1px solid #8cb399;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.scholar-meta strong{color:var(--accent)}
+.adhan-alert-banner,.update-banner{max-width:1100px;margin:10px auto;padding:12px 14px;background:#e8f3eb;color:#1e3a2c;border:1px solid #8cb399;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.theme-toggle-btn{position:absolute;top:12px;inset-inline-end:12px;z-index:20;border:0;border-radius:20px;padding:9px 12px;background:#ffffff24;color:white;cursor:pointer;font-size:13px}
+
+.quiz-level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.level-card{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
+.level-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.level-card h3{margin:6px 0;color:var(--accent)}
+.quiz-header-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.quiz-question-text{font-size:20px;line-height:1.9;margin:14px 0;font-weight:bold;color:var(--text)}
+.quiz-options{display:grid;gap:10px;margin:16px 0}
+.quiz-option-btn{width:100%;text-align:right;padding:13px 16px;border-radius:10px;border:2px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:16px;transition:.15s;display:flex;align-items:center;gap:10px}
+.quiz-option-btn:hover:not(:disabled){background:var(--soft-alt);border-color:var(--accent)}
+.quiz-option-btn.correct{background:#dff5e6;border-color:#1f8b4c;color:#134e2b;font-weight:bold}
+.quiz-option-btn.wrong{background:#fde2e1;border-color:#c93b35;color:#7a1c18;font-weight:bold}
+.tf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.tf-btn{justify-content:center;text-align:center;font-size:18px;font-weight:bold;padding:18px 12px}
+.tf-mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:17px}
+.tf-true .tf-mark{background:#dff5e6;color:#1f8b4c}
+.tf-false .tf-mark{background:#fde2e1;color:#c93b35}
+.quiz-feedback{padding:12px;border-radius:10px;background:var(--soft-alt);margin:12px 0;line-height:1.8}
+.quiz-result-box{text-align:center;padding:26px 16px}
+.quiz-score-badge{display:inline-block;font-size:34px;font-weight:bold;padding:14px 28px;border-radius:16px;margin:12px 0}
+.score-green{background:#dff5e6;color:#177a3f;border:2px solid #1f8b4c}
+.score-orange{background:#fff0d9;color:#b86200;border:2px solid #e08214}
+.score-red{background:#fde2e1;color:#b4231e;border:2px solid #c93b35}
+.quiz-result-title{font-size:24px;margin:8px 0;font-weight:bold}
+.quiz-result-msg{font-size:17px;line-height:1.9;max-width:600px;margin:10px auto 18px}
+
 [hidden]{display:none!important}
 
 @media(max-width:720px){
@@ -90,6 +157,8 @@ footer a{color:#d9f0df}
  input,select{max-width:100%}
  .audio-panel{overflow:hidden}
  .audio-panel audio{display:block;max-width:100%}
+ .theme-toggle-btn{padding:7px 10px;font-size:12px}
+ .tf-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -99,6 +168,7 @@ footer a{color:#d9f0df}
 <header>
 <h1>🌿 نور وهداية</h1>
 <p>طريقك للعلم والمعرفة</p>
+<button class="theme-toggle-btn" id="themeToggleBtn" type="button">🌙 وضع هادئ</button>
 </header>
 
 <div class="settings-wrap">
@@ -186,14 +256,15 @@ footer a{color:#d9f0df}
 </select>
 <span id="translationStatus" class="small"></span>
 <fieldset class="settings-section"><legend>تطبيق الويب (PWA)</legend><div class="settings-row"><button class="btn" id="installPwaBtn" type="button" hidden>📲 تثبيت التطبيق على الجهاز</button><span id="pwaStatus" class="small">جارٍ فحص حالة PWA...</span></div></fieldset>
-<fieldset class="settings-section"><legend>التنبيهات وصوت الأذان وموقع الصلاة</legend><div class="settings-row"><label><input id="notifyAdhan" type="checkbox" checked> إشعار عند دخول وقت الصلاة</label><label><input id="notifyWird" type="checkbox" checked> تذكير الورد اليومي</label><label><input id="notifyDua" type="checkbox" checked> تذكير الدعاء</label></div><div class="settings-row"><label>صوت الأذان: <select id="adhanSoundSelect"><option value="makkah">أذان مكة المكرمة</option><option value="madinah">أذان المدينة المنورة</option></select></label><button class="btn" id="testAdhanBtn" type="button">🔊 تجربة صوت الأذان</button><button class="btn" id="stopAdhanBtn" type="button">⏹ إيقاف الصوت</button></div><div class="settings-row"><label>وقت الورد <input id="wirdTime" type="time" value="09:00"></label><label>وقت تذكير الدعاء <input id="duaTime" type="time" value="20:00"></label></div><div class="settings-row"><button class="btn" id="allowNotifications" type="button">تفعيل إشعارات الجهاز</button><button class="btn" id="locateButton" type="button">تحديد موقعي للصلاة</button><button class="btn" id="resetNotificationChoice" type="button">إعادة ضبط سؤال الإشعارات</button></div><div class="settings-row"><label>خط العرض <input id="latitude" type="number" step="0.000001" placeholder="مثال: 24.7136"></label><label>خط الطول <input id="longitude" type="number" step="0.000001" placeholder="مثال: 46.6753"></label><button class="btn" id="saveLocation" type="button">حفظ الموقع</button></div><p class="small">تُحسب المواقيت بطريقة أم القرى (السعودية). يُحفظ موقعك وإعداداتك تلقائيًا على هذا الجهاز حتى حذف بيانات الموقع أو التطبيق. ملاحظة: تشغيل صوت الأذان التلقائي في المتصفح يتطلب بقاء الموقع مفتوحًا/مثبّتًا ومسموحًا بالصوت في المتصفح.</p></fieldset>
+<fieldset class="settings-section"><legend>التنبيهات وصوت الأذان وموقع الصلاة</legend><div class="settings-row"><label><input id="notifyAdhan" type="checkbox" checked> تنبيه عند دخول وقت الصلاة</label><label><input id="notifyWird" type="checkbox" checked> تذكير الورد اليومي</label><label><input id="notifyDua" type="checkbox" checked> تذكير الدعاء</label></div><div class="settings-row"><label>صوت الأذان: <select id="adhanSoundSelect"><option value="makkah">أذان مكة المكرمة</option><option value="madinah">أذان المدينة المنورة</option></select></label><button class="btn" id="testAdhanBtn" type="button">🔊 تجربة صوت الأذان</button><button class="btn" id="stopAdhanBtn" type="button">⏹ إيقاف الصوت</button></div><p id="adhanSoundStatus" class="small"></p><div class="settings-row"><label>وقت الورد <input id="wirdTime" type="time" value="09:00"></label><label>وقت تذكير الدعاء <input id="duaTime" type="time" value="20:00"></label></div><div class="settings-row"><button class="btn" id="allowNotifications" type="button">تفعيل إشعارات الجهاز</button><button class="btn" id="locateButton" type="button">تحديد موقعي للصلاة</button><button class="btn" id="resetNotificationChoice" type="button">إعادة ضبط سؤال الإشعارات</button></div><div class="settings-row"><label>خط العرض <input id="latitude" type="number" step="0.000001" placeholder="مثال: 24.7136"></label><label>خط الطول <input id="longitude" type="number" step="0.000001" placeholder="مثال: 46.6753"></label><button class="btn" id="saveLocation" type="button">حفظ الموقع</button></div><p class="small">توضيح مهم: إشعار المتصفح العادي (Notification) يصدر نغمة تنبيه النظام، أما صوت الأذان الفعلي (مكة أو المدينة) فيعمل عبر مشغّل الصوت داخل الموقع عند بقاء الصفحة مفتوحة/مثبّتة والسماح بالصوت في المتصفح.</p></fieldset>
 <fieldset class="settings-section"><legend>الورد والختمة</legend><div class="settings-row"><label>خطة الختمة بالأيام <input id="khatmaDays" type="number" min="1" max="365" value="30"></label><label>صفحات قرأتها <input id="pagesRead" type="number" min="0" max="604" value="0"></label><button class="btn" id="saveKhatma" type="button">حفظ تقدّم الختمة</button></div><p id="khatmaSummary" class="small"></p></fieldset>
 </div>
 </div>
 <div id="networkStatus" class="notice" role="status" aria-live="polite" hidden></div>
+<div id="updateBanner" class="update-banner" hidden><span>✨ يتوفر تحديث جديد لموقع «نور وهداية»</span><button class="btn" id="reloadAppBtn" type="button">تحديث الآن</button></div>
 <div id="adhanAlertBanner" class="adhan-alert-banner" hidden><span id="adhanAlertText"></span><div><button class="btn" id="bannerPlayAdhanBtn" type="button">🔊 تشغيل الأذان</button><button class="btn" id="bannerStopAdhanBtn" type="button">⏹ إيقاف</button></div></div>
-<div class="prayer-next" id="prayerNextCard"><strong>الصلاة القادمة</strong><div id="nextPrayerName">حدّد موقعك من الإعدادات لعرض المواقيت</div><div id="nextPrayerCountdown"></div></div>
-<div class="modal" id="notificationIntro" hidden><div class="modal-card"><h2>إشعارات نور وهداية</h2><p>هل تريد تفعيل إشعارات أوقات الصلاة والورد اليومي وتذكير الدعاء على هذا الجهاز؟ سيتم حفظ اختيارك تلقائيًا دون تكرار السؤال عند العودة للموقع.</p><button class="btn" id="introEnableNotifications">نعم، فعّل الإشعارات</button><button class="btn" id="introSkipNotifications">ليس الآن</button></div></div>
+<div class="prayer-next" id="prayerNextCard"><strong>الصلاة القادمة</strong><div id="nextPrayerName">حدّد موقعك من الإعدادات لعرض المواقيت</div><div id="nextPrayerCountdown"></div><div class="prayer-times-grid" id="todayPrayersGrid" hidden></div></div>
+<div class="modal" id="notificationIntro" hidden><div class="modal-card"><h2>إشعارات نور وهداية</h2><p>هل تريد تفعيل تنبيهات أوقات الصلاة والورد اليومي وتذكير الدعاء على هذا الجهاز؟ سيتم حفظ اختيارك تلقائيًا دون تكرار السؤال عند العودة للموقع.</p><button class="btn" id="introEnableNotifications" type="button">نعم، فعّل الإشعارات</button><button class="btn" id="introSkipNotifications" type="button">ليس الآن</button></div></div>
 
 <main>
 
@@ -212,7 +283,7 @@ footer a{color:#d9f0df}
 </section>
 
 <section id="quranPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">📖 القرآن الكريم</h2>
 
 <div class="toolbar">
@@ -255,7 +326,7 @@ footer a{color:#d9f0df}
 <div id="surahReader" hidden>
 <div class="toolbar" style="justify-content:space-between">
 <h3 id="currentSurahTitle"></h3>
-<button class="btn secondary" id="backSurahs">قائمة السور</button>
+<button class="btn secondary" id="backSurahs" type="button">قائمة السور</button>
 </div>
 
 <div class="audio-panel">
@@ -273,11 +344,11 @@ footer a{color:#d9f0df}
 </div>
 
 <div class="toolbar">
-<button class="btn" id="prevSurah">السورة السابقة</button>
-<button class="btn" id="prevAyah">الآية السابقة</button>
-<button class="btn" id="toggleSurah">▶️ تشغيل السورة</button>
-<button class="btn" id="nextAyah">الآية التالية</button>
-<button class="btn" id="nextSurah">السورة التالية</button>
+<button class="btn" id="prevSurah" type="button">السورة السابقة</button>
+<button class="btn" id="prevAyah" type="button">الآية السابقة</button>
+<button class="btn" id="toggleSurah" type="button">▶️ تشغيل السورة</button>
+<button class="btn" id="nextAyah" type="button">الآية التالية</button>
+<button class="btn" id="nextSurah" type="button">السورة التالية</button>
 </div>
 
 <p class="small">زر تشغيل السورة يشغّل تسجيل السورة كاملًا مع تبديل تلقائي للمصدر البديل إذا تعذّر أحد الروابط على الجوال. ويمكنك الضغط على الآية لتشغيلها منفردة.</p>
@@ -290,89 +361,143 @@ footer a{color:#d9f0df}
 </section>
 
 <section id="khatmaPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">📗 ختمة القرآن</h2>
-<div class="info-card"><p>عدد صفحات المصحف: 604</p><div class="khatma-progress"><span id="khatmaBar"></span></div><p id="khatmaPageSummary" class="card-text"></p><div class="toolbar"><button class="btn" id="pageReadMinus">− صفحة</button><button class="btn" id="pageReadPlus">+ صفحة قرأتها</button></div><p class="small">يُحفظ تقدّم الختمة وعدد الأيام تلقائيًا على هذا الجهاز حتى الخروج والعودة لاحقًا.</p></div>
+<div class="info-card"><p>عدد صفحات المصحف: 604</p><div class="khatma-progress"><span id="khatmaBar"></span></div><p id="khatmaPageSummary" class="card-text"></p><div class="toolbar"><button class="btn" id="pageReadMinus" type="button">− صفحة</button><button class="btn" id="pageReadPlus" type="button">+ صفحة قرأتها</button></div><p class="small">يُحفظ تقدّم الختمة وعدد الأيام تلقائيًا على هذا الجهاز حتى الخروج والعودة لاحقًا.</p></div>
 </section>
 
 <section id="scholarsPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">👳‍♂️ سيرة الشيوخ</h2>
 <input id="scholarSearch" class="search" placeholder="ابحث عن شيخ بالاسم أو المدينة أو المنصب...">
 <div class="cards" id="scholarsList"></div>
 </section>
 
+<section id="quizPage" class="page">
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<h2 class="section-title">❓ الأسئلة الدينية</h2>
+
+<div id="quizLevelSelect" class="quiz-card">
+<h3 style="text-align:center">اختر مستوى الأسئلة</h3>
+<p class="small" style="text-align:center">كل اختبار يتكون من 20 سؤالًا متنوعًا بين الاختيار من متعدد والصح والخطأ حول القرآن والأحاديث والسيرة وسير الشيوخ في الموقع.</p>
+<div class="quiz-level-grid">
+<div class="level-card" onclick="startQuiz('easy')">
+<div style="font-size:32px">🌱</div>
+<h3>سهل</h3>
+<p class="small">20 سؤالًا في الأساسيات القرآنية والنبوية وسير الشيوخ</p>
+</div>
+<div class="level-card" onclick="startQuiz('medium')">
+<div style="font-size:32px">🌿</div>
+<h3>متوسط</h3>
+<p class="small">20 سؤالًا تتطلب تركيزًا ومعرفة أعمق بالمعلومات</p>
+</div>
+<div class="level-card" onclick="startQuiz('hard')">
+<div style="font-size:32px">🌳</div>
+<h3>صعب</h3>
+<p class="small">20 سؤالًا دقيقًا في التواريخ والآيات والأحاديث وسير الشيوخ</p>
+</div>
+</div>
+</div>
+
+<div id="quizPlayArea" class="quiz-card" hidden>
+<div class="quiz-header-bar">
+<span class="tag" id="quizLevelBadge">المستوى: سهل</span>
+<strong id="quizCounter">السؤال 1 من 20</strong>
+<span class="small" id="quizLiveScore">النقاط: 0</span>
+</div>
+<div class="khatma-progress"><span id="quizProgressBar"></span></div>
+<div class="quiz-question-text" id="quizQuestionText"></div>
+<div id="quizAnswerArea"></div>
+<div id="quizFeedbackBox" class="quiz-feedback" hidden></div>
+<div class="toolbar" style="justify-content:space-between">
+<button class="btn filter-btn" type="button" onclick="resetQuizMenu()">تغيير المستوى</button>
+<button class="btn" id="quizNextBtn" type="button" hidden>السؤال التالي ⬅</button>
+</div>
+</div>
+
+<div id="quizResultArea" class="quiz-card quiz-result-box" hidden>
+<span class="tag" id="quizResultLevelTag"></span>
+<div id="quizScoreBadge" class="quiz-score-badge"></div>
+<div id="quizResultTitle" class="quiz-result-title"></div>
+<p id="quizResultMessage" class="quiz-result-msg"></p>
+<div class="toolbar" style="justify-content:center">
+<button class="btn" id="quizRetryBtn" type="button">🔄 إعادة نفس الاختبار</button>
+<button class="btn filter-btn" type="button" onclick="resetQuizMenu()">📋 اختيار مستوى آخر</button>
+</div>
+</div>
+</section>
+
 <section id="hadithPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">📚 الأحاديث النبوية</h2>
 <input id="hadithSearch" class="search" placeholder="ابحث عن حديث...">
 <div class="toolbar" id="hadithFilters">
-<button class="filter-btn active" data-filter="الكل">الكل</button>
-<button class="filter-btn" data-filter="البخاري">صحيح البخاري</button>
-<button class="filter-btn" data-filter="مسلم">صحيح مسلم</button>
+<button class="filter-btn active" type="button" data-filter="الكل">الكل</button>
+<button class="filter-btn" type="button" data-filter="البخاري">صحيح البخاري</button>
+<button class="filter-btn" type="button" data-filter="مسلم">صحيح مسلم</button>
 </div>
 <div id="hadithList" class="cards"></div>
 <div class="pagination">
-<button class="btn secondary" id="hadithPrev">السابق</button>
+<button class="btn secondary" id="hadithPrev" type="button">السابق</button>
 <span id="hadithPageInfo">صفحة 1</span>
-<button class="btn secondary" id="hadithNext">التالي</button>
+<button class="btn secondary" id="hadithNext" type="button">التالي</button>
 </div>
 </section>
 
 <section id="mistakesPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">⚠️ أخطاء شائعة</h2>
 <input id="mistakeSearch" class="search" placeholder="ابحث عن خطأ...">
 <div class="toolbar" id="mistakeFilters">
-<button class="filter-btn active" data-filter="الكل">الكل</button>
-<button class="filter-btn" data-filter="اللسان">اللسان</button>
-<button class="filter-btn" data-filter="التعامل">التعامل</button>
-<button class="filter-btn" data-filter="العبادات">العبادات</button>
-<button class="filter-btn" data-filter="الجوال">الجوال</button>
+<button class="filter-btn active" type="button" data-filter="الكل">الكل</button>
+<button class="filter-btn" type="button" data-filter="اللسان">اللسان</button>
+<button class="filter-btn" type="button" data-filter="التعامل">التعامل</button>
+<button class="filter-btn" type="button" data-filter="العبادات">العبادات</button>
+<button class="filter-btn" type="button" data-filter="الجوال">الجوال</button>
 </div>
 <div id="mistakesList" class="cards"></div>
 </section>
 
 <section id="adhkarPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">🤲 الأذكار</h2>
 <div class="toolbar" id="adhkarFilters">
-<button class="filter-btn active" data-filter="الصباح">أذكار الصباح</button>
-<button class="filter-btn" data-filter="المساء">أذكار المساء</button>
-<button class="filter-btn" data-filter="النوم">أذكار النوم</button>
-<button class="filter-btn" data-filter="الصلاة">بعد الصلاة</button>
+<button class="filter-btn active" type="button" data-filter="الصباح">أذكار الصباح</button>
+<button class="filter-btn" type="button" data-filter="المساء">أذكار المساء</button>
+<button class="filter-btn" type="button" data-filter="النوم">أذكار النوم</button>
+<button class="filter-btn" type="button" data-filter="الصلاة">بعد الصلاة</button>
 </div>
 <div id="adhkarList" class="cards"></div>
 </section>
 
 <section id="prayerPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">🕌 الصلاة</h2>
 <div class="cards" id="prayerList"></div>
 </section>
 
 <section id="duaPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">💚 الدعاء</h2>
 <input id="duaSearch" class="search" placeholder="ابحث عن دعاء...">
 <div id="duaList" class="cards"></div>
 </section>
 
 <section id="sunnahPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">✨ السنن النبوية</h2>
 <input id="sunnahSearch" class="search" placeholder="ابحث عن سنة...">
 <div id="sunnahList" class="cards"></div>
 </section>
 
 <section id="lessonsPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">📘 شروحات دينية</h2>
 <div class="cards" id="lessonsList"></div>
 </section>
 
 <section id="seerahPage" class="page">
-<button class="btn back-home" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
+<button class="btn back-home" type="button" onclick="showPage('homePage')">⌂ العودة للرئيسية</button>
 <h2 class="section-title">🌙 السيرة النبوية</h2>
 <div class="cards" id="seerahList"></div>
 </section>
@@ -389,10 +514,25 @@ footer a{color:#d9f0df}
 </footer>
 
 <script>
+function escapeHTML(value){
+ var amp=String.fromCharCode(38);
+ var lt=String.fromCharCode(60);
+ var gt=String.fromCharCode(62);
+ var quot=String.fromCharCode(34);
+ var apos=String.fromCharCode(39);
+ return String(value)
+  .split(amp).join(amp+"amp;")
+  .split(lt).join(amp+"lt;")
+  .split(gt).join(amp+"gt;")
+  .split(quot).join(amp+"quot;")
+  .split(apos).join(amp+"#39;");
+}
+
 const pageNames=[
 ["quranPage","📖","القرآن الكريم","اقرأ واستمع وتدبر آيات القرآن الكريم."],
 ["khatmaPage","📗","ختمة القرآن","تابع تقدّمك وخطتك لإتمام ختمة القرآن."],
 ["scholarsPage","👳‍♂️","سيرة الشيوخ","تعرف على السير الذاتية المعلنة لقراء القرآن الكريم."],
+["quizPage","❓","الأسئلة الدينية","اختبر معلوماتك الدينية في مستويات سهل ومتوسط وصعب."],
 ["hadithPage","📚","الأحاديث النبوية","تعرف على الأحاديث النبوية ومعانيها."],
 ["mistakesPage","⚠️","أخطاء شائعة","تعرف على أخطاء قد نقع فيها دون أن ننتبه."],
 ["adhkarPage","🤲","الأذكار","أذكار الصباح والمساء والنوم وبعد الصلاة."],
@@ -409,7 +549,7 @@ function renderHomeCards(){
  const container=document.getElementById("homeCards");
  if(!container)return;
  container.innerHTML=pageNames.map(p=>
-  `<article class="home-card" onclick="showPage('${p[0]}')"><h2>${p[1]}</h2><h3>${p[2]}</h3><p>${p[3]}</p></article>`
+  `<article class="home-card" onclick="showPage('${p[0]}')"><div style="font-size:32px">${p[1]}</div><h3>${p[2]}</h3><p>${p[3]}</p></article>`
  ).join("");
 }
 
@@ -417,7 +557,7 @@ function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
  if(id==="homePage")renderHomeCards();
  window.scrollTo({top:0,behavior:"smooth"});
- if(id!=="quranPage"&&currentLanguage!=="ar")translatePage();
+if(id!=="quranPage"&&currentLanguage!=="ar")translatePage();
 }
 
 renderHomeCards();
@@ -537,6 +677,229 @@ function renderScholars(){
 
 document.getElementById("scholarSearch")?.addEventListener("input",renderScholars);
 renderScholars();
+
+const quizBank={
+ easy:[
+  {type:"mcq",q:"كم عدد سور القرآن الكريم؟",options:["110 سور","114 سورة","120 سورة","99 سورة"],answer:1,note:"عدد سور القرآن الكريم 114 سورة، تبدأ بالفاتحة وتنتهي بالناس."},
+  {type:"tf",q:"عدد صفحات المصحف الشريف المتعارف عليها في قسم الختمة بالموقع هو 604 صفحات.",answer:true,note:"صحيح، المصحف الشريف 604 صفحات."},
+  {type:"mcq",q:"ما أول سورة في ترتيب المصحف الشريف؟",options:["سورة البقرة","سورة الإخلاص","سورة الفاتحة","سورة العلق"],answer:2,note:"سورة الفاتحة هي فاتحة الكتاب وأول سورة في المصحف."},
+  {type:"tf",q:"ولد الشيخ علي جابر رحمه الله في مدينة جدة عام 1953 م.",answer:true,note:"صحيح، ولد الشيخ علي بن عبد الله جابر في جدة عام 1372 هـ / 1953 م."},
+  {type:"mcq",q:"أين نزل الوحي أول مرة على النبي محمد ﷺ؟",options:["غار ثور","غار حراء","المسجد النبوي","جبل أحد"],answer:1,note:"نزل الوحي على النبي ﷺ في غار حراء بمكة."},
+  {type:"tf",q:"قراءة سورة الفاتحة ركن من أركان الصلاة.",answer:true,note:"صحيح، قراءة الفاتحة ركن في كل ركعة."},
+  {type:"mcq",q:"في أي مدينة ولد الشيخ ماهر المعيقلي؟",options:["الرياض","المدينة المنورة","الدمام","القاهرة"],answer:1,note:"ولد الشيخ ماهر المعيقلي في المدينة المنورة عام 1969 م."},
+  {type:"tf",q:"تجب التسمية بقول (بسم الله) عند البدء في الأكل.",answer:true,note:"صحيح، من السنن اليومية قول بسم الله عند بدء الطعام."},
+  {type:"mcq",q:"كم عدد الصلوات المفروضة في اليوم والليلة؟",options:["ثلاث صلوات","أربع صلوات","خمس صلوات","سبع صلوات"],answer:2,note:"الصلوات المفروضة خمس: الفجر والظهر والعصر والمغرب والعشاء."},
+  {type:"tf",q:"الشيخ مشاري العفاسي إمام وخطيب في دولة الكويت.",answer:true,note:"صحيح، الشيخ مشاري راشد العفاسي إمام المسجد الكبير بالكويت."},
+  {type:"mcq",q:"ما السورة التي تقع في الجزء 23 وعدد آياتها 83 آية؟",options:["سورة يس","سورة الفلق","سورة الكوثر","سورة النصر"],answer:0,note:"سورة يس تقع في الجزء الثالث والعشرين وعدد آياتها 83 آية."},
+  {type:"tf",q:"تُقبل الصلاة بدون طهارة مع القدرة عليها.",answer:false,note:"خطأ، الطهارة من شروط صحة الصلاة."},
+  {type:"mcq",q:"في أي مدينة ولد الشيخ أحمد العجمي؟",options:["الخبر","جدة","الخرج","مكة"],answer:0,note:"ولد الشيخ أحمد بن علي العجمي في مدينة الخبر عام 1968 م."},
+  {type:"tf",q:"النوم على الجانب الأيمن من السنن النبوية.",answer:true,note:"صحيح، كان من هدي النبي ﷺ النوم على شقه الأيمن."},
+  {type:"mcq",q:"قال النبي ﷺ: «إنما الأعمال بـ...»",options:["الأقوال","النيات","الأماني","الأوقات"],answer:1,note:"حديث متفق عليه: إنما الأعمال بالنيات."},
+  {type:"tf",q:"عدد آيات سورة الإخلاص 4 آيات.",answer:true,note:"صحيح، سورة الإخلاص 4 آيات."},
+  {type:"mcq",q:"ما الدعاء الوارد في القرآن لطلب زيادة العلم؟",options:["رب زدني علمًا","رب اغفر لي","اللهم اهدني","حسبنا الله"],answer:0,note:"قال تعالى: وقل رب زدني علمًا."},
+  {type:"tf",q:"توفي الشيخ علي جابر رحمه الله عام 2005 م.",answer:true,note:"صحيح، توفي في 12 ذو القعدة 1426 هـ الموافق 13 ديسمبر 2005 م."},
+  {type:"mcq",q:"من هو الشيخ المصري الذي تولى مشيخة عموم المقارئ المصرية؟",options:["محمود خليل الحصري","علي جابر","سعد الغامدي","ياسر الدوسري"],answer:0,note:"تولى الشيخ محمود خليل الحصري مشيخة عموم المقارئ المصرية."},
+  {type:"tf",q:"السواك من سنن الفطرة التي حث عليها الإسلام.",answer:true,note:"صحيح، السواك من سنن الفطرة."}
+ ],
+ medium:[
+  {type:"mcq",q:"في أي عام هجري ولد الشيخ علي بن عبد الله جابر رحمه الله؟",options:["1360 هـ","1372 هـ","1385 هـ","1390 هـ"],answer:1,note:"ولد الشيخ علي جابر في 18 ذو الحجة 1372 هـ الموافق 27 أغسطس 1953 م."},
+  {type:"tf",q:"سورة التوبة هي السورة الوحيدة في القرآن التي لا تبدأ بالبسملة.",answer:true,note:"صحيح، سورة التوبة لا تبدأ ببسم الله الرحمن الرحيم."},
+  {type:"mcq",q:"كم عدد آيات سورة البقرة؟",options:["200 آية","255 آية","286 آية","176 آية"],answer:2,note:"سورة البقرة أطول سور القرآن وعدد آياتها 286 آية."},
+  {type:"tf",q:"عمل الشيخ علي جابر محاضرًا في كلية التربية بالمدينة المنورة قبل إمامته للحرم.",answer:true,note:"صحيح، عمل محاضرًا في كلية التربية بالمدينة المنورة."},
+  {type:"mcq",q:"قال النبي ﷺ: «الطهور شطر...»",options:["الصلاة","الإيمان","الوضوء","العبادة"],answer:1,note:"رواه مسلم: الطهور شطر الإيمان."},
+  {type:"tf",q:"الشيخ عبد الرحمن السديس يشغل منصب رئيس الشؤون الدينية بالمسجد الحرام والمسجد النبوي.",answer:true,note:"صحيح، وفق المعلومات المعلنة في سيرة الشيوخ."},
+  {type:"mcq",q:"ما السورة التي ذُكرت فيها البسملة مرتين؟",options:["سورة النمل","سورة الكهف","سورة يوسف","سورة الحجرات"],answer:0,note:"وردت البسملة في أول سورة النمل وفي الآية 30 منها."},
+  {type:"tf",q:"توفي الشيخ محمد صديق المنشاوي عام 1969 م عن عمر ناهز 49 عامًا.",answer:true,note:"صحيح، ولد عام 1920 م وتوفي عام 1969 م."},
+  {type:"mcq",q:"كم عدد آيات سورة الكهف؟",options:["98 آية","110 آيات","120 آية","100 آية"],answer:1,note:"عدد آيات سورة الكهف 110 آيات."},
+  {type:"tf",q:"التيمم يكون بالماء القليل فقط ولا يصح بالصعيد الطيب.",answer:false,note:"خطأ، التيمم يكون بالصعيد الطيب عند فقد الماء أو تعذر استعماله."},
+  {type:"mcq",q:"في أي محافظة مصرية ولد الشيخ عبد الباسط عبد الصمد؟",options:["سوهاج","قنا","الغربية","أسوان"],answer:1,note:"ولد الشيخ عبد الباسط عبد الصمد في أرمنت بمحافظة قنا عام 1927 م."},
+  {type:"tf",q:"أُذيعت تلاوات الشيخ عبد الباسط عبد الصمد في الإذاعة المصرية منذ عام 1951 م.",answer:true,note:"صحيح، التحق بالإذاعة المصرية عام 1951 م."},
+  {type:"mcq",q:"ما عدد مرات التسبيح والتحميد والتكبير الواردة في أذكار ما بعد الصلاة؟",options:["33 تسبيحة و33 تحميدة و34 تكبيرة","25 لكل منها","50 لكل منها","10 لكل منها"],answer:0,note:"سبحان الله 33، والحمد لله 33، والله أكبر 34 تمام المائة."},
+  {type:"tf",q:"ولد الشيخ ياسر الدوسري في مدينة الخرج عام 1400 هـ / 1980 م.",answer:true,note:"صحيح، ولد في 24 رمضان 1400 هـ الموافق 6 أغسطس 1980 م."},
+  {type:"mcq",q:"أي من السور التالية تعدل ثلث القرآن في المعنى والفضل؟",options:["سورة الكافرون","سورة الإخلاص","سورة العصر","سورة الفيل"],answer:1,note:"سورة الإخلاص تعدل ثلث القرآن في المعنى والفضل."},
+  {type:"tf",q:"الغيبة هي أن تذكر أخاك بما يحب في غيبته.",answer:false,note:"خطأ، الغيبة هي ذكر الشخص الغائب بما يكره."},
+  {type:"mcq",q:"من هو القارئ الذي عمل سابقًا في مجال التعليم والإرشاد الطلابي قبل إمامة المسجد الحرام؟",options:["ماهر المعيقلي","علي جابر","عبد الله بصفر","سعد الغامدي"],answer:0,note:"الشيخ ماهر المعيقلي عمل في التعليم والإرشاد الطلابي ثم في جامعة أم القرى وإمامة الحرم."},
+  {type:"tf",q:"التسبيح بقول (سبحان الله وبحمده) مائة مرة من أذكار الصباح الواردة.",answer:true,note:"صحيح، وردت في أذكار الصباح والمساء."},
+  {type:"mcq",q:"في أي مدينة ولد الشيخ سعد الغامدي؟",options:["الدمام","الخبر","جدة","الطائف"],answer:0,note:"ولد الشيخ سعد الغامدي في الدمام عام 1387 هـ / 1967 م."},
+  {type:"tf",q:"حفظ اللسان وقول الخير أو الصمت من علامات الإيمان بالله واليوم الآخر.",answer:true,note:"صحيح، لحديث: من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت."}
+ ],
+ hard:[
+  {type:"mcq",q:"في أي تاريخ ميلادي توفي الشيخ علي بن عبد الله جابر رحمه الله؟",options:["13 ديسمبر 2005 م","27 أغسطس 2001 م","10 يناير 2008 م","5 مايو 2003 م"],answer:0,note:"توفي الشيخ علي جابر في 12 ذو القعدة 1426 هـ الموافق 13 ديسمبر 2005 م في جدة."},
+  {type:"tf",q:"حصل الشيخ علي جابر على درجة الدكتوراه من المعهد العالي للقضاء.",answer:true,note:"صحيح، حصل على الدكتوراه من المعهد العالي للقضاء."},
+  {type:"mcq",q:"ما الترتيب الرقمي لسورة الحجرات في المصحف الشريف؟",options:["47","48","49","50"],answer:2,note:"سورة الحجرات هي السورة رقم 49 في المصحف وعدد آياتها 18 آية."},
+  {type:"tf",q:"توفي الشيخ محمود خليل الحصري في 16 محرم 1401 هـ الموافق 24 نوفمبر 1980 م.",answer:true,note:"صحيح، عاش 63 عامًا وتوفي عام 1980 م."},
+  {type:"mcq",q:"كم يبلغ عدد آيات سورة الشعراء؟",options:["200 آية","227 آية","286 آية","182 آية"],answer:1,note:"عدد آيات سورة الشعراء 227 آية."},
+  {type:"tf",q:"شغل الشيخ سعود الشريم عمادة كلية الدراسات القضائية والأنظمة وعمل قاضيًا سابقًا.",answer:true,note:"صحيح، وفق سيرته المعلنة."},
+  {type:"mcq",q:"ما السورة التي ترتيبها رقم 100 في المصحف الشريف؟",options:["سورة الزلزلة","سورة العاديات","سورة القارعة","سورة التكاثر"],answer:1,note:"سورة العاديات هي السورة رقم 100 وعدد آياتها 11 آية."},
+  {type:"tf",q:"ولد الشيخ عبد الرحمن السديس في 25 جمادى الآخرة 1382 هـ الموافق 22 نوفمبر 1962 م.",answer:true,note:"صحيح، ولد في 22 نوفمبر 1962 م."},
+  {type:"mcq",q:"أي من المشايخ شغل منصب الأمين العام للهيئة العالمية لتحفيظ القرآن الكريم؟",options:["عبد الله بن علي بصفر","أبو بكر الشاطري","أحمد العجمي","سعد الغامدي"],answer:0,note:"الشيخ عبد الله بصفر شغل أمانة الهيئة العالمية لتحفيظ القرآن الكريم."},
+  {type:"tf",q:"عدد آيات سورة الغاشية 30 آية.",answer:false,note:"خطأ، عدد آيات سورة الغاشية 26 آية، بينما سورة الفجر 30 آية."},
+  {type:"mcq",q:"في أي قرية ومحافظة مصرية ولد الشيخ محمود خليل الحصري؟",options:["شبرا النملة — الغربية","المنشأة — سوهاج","أرمنت — قنا","ميت غمر — الدقهلية"],answer:0,note:"ولد الشيخ الحصري في شبرا النملة بمحافظة الغربية عام 1917 م."},
+  {type:"tf",q:"الشيخ أحمد بن علي العجمي حاصل على درجة الدكتوراه في التفسير.",answer:true,note:"صحيح، حصل على الدكتوراه في التفسير."},
+  {type:"mcq",q:"كم عدد آيات سورة الصافات؟",options:["165 آية","182 آية","200 آية","128 آية"],answer:1,note:"عدد آيات سورة الصافات 182 آية."},
+  {type:"tf",q:"توفي الشيخ عبد الباسط عبد الصمد في 30 نوفمبر 1988 م في القاهرة.",answer:true,note:"صحيح، توفي في 30 نوفمبر 1988 م عن عمر 61 عامًا."},
+  {type:"mcq",q:"ما السورة التي ترتيبها 67 في المصحف وعدد آياتها 30 آية؟",options:["سورة الملك","سورة القلم","سورة الحاقة","سورة نوح"],answer:0,note:"سورة الملك هي السورة 67 في المصحف وعدد آياتها 30 آية."},
+  {type:"tf",q:"الطمأنينة في أركان الصلاة والترتيب بينها من أركان الصلاة.",answer:true,note:"صحيح، الطمأنينة والترتيب من أركان الصلاة."},
+  {type:"mcq",q:"في أي عام ميلادي ولد الشيخ أبو بكر الشاطري في جدة؟",options:["1965 م","1970 م","1976 م","1980 م"],answer:1,note:"ولد الشيخ أبو بكر بن محمد الشاطري في جدة عام 1970 م."},
+  {type:"tf",q:"نشر الأخبار دون التثبت منها حُذّر منه في سورة الحجرات الآية 6.",answer:true,note:"صحيح، قال تعالى: يا أيها الذين آمنوا إن جاءكم فاسق بنبأ فتبينوا."},
+  {type:"mcq",q:"كم عدد آيات سورة الأنبياء؟",options:["111 آية","112 آية","118 آية","123 آية"],answer:1,note:"عدد آيات سورة الأنبياء 112 آية."},
+  {type:"tf",q:"ولد الشيخ سعود الشريم في 19 يناير 1966 م في الرياض.",answer:true,note:"صحيح، ولد في 19 يناير 1966 م."}
+ ]
+};
+
+const levelNamesAr={easy:"سهل",medium:"متوسط",hard:"صعب"};
+let activeQuizLevel="easy";
+let activeQuizQuestions=[];
+let quizIndex=0;
+let quizScore=0;
+let quizAnswered=false;
+
+function resetQuizMenu(){
+ document.getElementById("quizLevelSelect").hidden=false;
+ document.getElementById("quizPlayArea").hidden=true;
+ document.getElementById("quizResultArea").hidden=true;
+}
+
+function startQuiz(level){
+ activeQuizLevel=level;
+ activeQuizQuestions=(quizBank[level]||quizBank.easy).slice(0,20);
+ quizIndex=0;
+ quizScore=0;
+ quizAnswered=false;
+
+ document.getElementById("quizLevelSelect").hidden=true;
+ document.getElementById("quizResultArea").hidden=true;
+ document.getElementById("quizPlayArea").hidden=false;
+ document.getElementById("quizLevelBadge").textContent="المستوى: "+levelNamesAr[level];
+ renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+ const total=activeQuizQuestions.length;
+ const item=activeQuizQuestions[quizIndex];
+ quizAnswered=false;
+
+ document.getElementById("quizCounter").textContent=`السؤال ${quizIndex+1} من ${total}`;
+ document.getElementById("quizLiveScore").textContent=`النقاط: ${quizScore}`;
+ document.getElementById("quizProgressBar").style.width=((quizIndex)/total*100)+"%";
+ document.getElementById("quizQuestionText").textContent=item.q;
+
+ const feedback=document.getElementById("quizFeedbackBox");
+ feedback.hidden=true;
+ feedback.textContent="";
+
+ const nextBtn=document.getElementById("quizNextBtn");
+ nextBtn.hidden=true;
+ nextBtn.textContent=(quizIndex+1===total)?"عرض النتيجة النهائية 🏁":"السؤال التالي ⬅";
+
+ const area=document.getElementById("quizAnswerArea");
+ area.innerHTML="";
+
+ if(item.type==="tf"){
+  const grid=document.createElement("div");
+  grid.className="tf-grid";
+
+  const trueBtn=document.createElement("button");
+  trueBtn.type="button";
+  trueBtn.className="quiz-option-btn tf-btn tf-true";
+  trueBtn.innerHTML='<span class="tf-mark">✔️</span><span>صح</span>';
+  trueBtn.onclick=()=>handleQuizAnswer(true,trueBtn);
+
+  const falseBtn=document.createElement("button");
+  falseBtn.type="button";
+  falseBtn.className="quiz-option-btn tf-btn tf-false";
+  falseBtn.innerHTML='<span class="tf-mark">✖️</span><span>خطأ</span>';
+  falseBtn.onclick=()=>handleQuizAnswer(false,falseBtn);
+
+  grid.appendChild(trueBtn);
+  grid.appendChild(falseBtn);
+  area.appendChild(grid);
+ }else{
+  const list=document.createElement("div");
+  list.className="quiz-options";
+  item.options.forEach((opt,idx)=>{
+   const btn=document.createElement("button");
+   btn.type="button";
+   btn.className="quiz-option-btn";
+   btn.textContent=opt;
+   btn.onclick=()=>handleQuizAnswer(idx,btn);
+   list.appendChild(btn);
+  });
+  area.appendChild(list);
+ }
+}
+
+function handleQuizAnswer(selectedValue,clickedBtn){
+ if(quizAnswered)return;
+ quizAnswered=true;
+
+ const item=activeQuizQuestions[quizIndex];
+ const isCorrect=selectedValue===item.answer;
+ if(isCorrect)quizScore++;
+
+ document.getElementById("quizLiveScore").textContent=`النقاط: ${quizScore}`;
+
+ const buttons=document.querySelectorAll("#quizAnswerArea .quiz-option-btn");
+ buttons.forEach((btn,idx)=>{
+  btn.disabled=true;
+  if(item.type==="tf"){
+   const btnVal=(idx===0);
+   if(btnVal===item.answer)btn.classList.add("correct");
+   else if(btn===clickedBtn&&!isCorrect)btn.classList.add("wrong");
+  }else{
+   if(idx===item.answer)btn.classList.add("correct");
+   else if(btn===clickedBtn&&!isCorrect)btn.classList.add("wrong");
+  }
+ });
+
+ const feedback=document.getElementById("quizFeedbackBox");
+ feedback.hidden=false;
+ feedback.innerHTML=(isCorrect?"<strong>✔️ إجابة صحيحة!</strong> ":"<strong>✖️ إجابة غير صحيحة.</strong> ")+escapeHTML(item.note||"");
+
+ document.getElementById("quizNextBtn").hidden=false;
+}
+
+document.getElementById("quizNextBtn")?.addEventListener("click",()=>{
+ if(quizIndex+1<activeQuizQuestions.length){
+  quizIndex++;
+  renderQuizQuestion();
+ }else{
+  showQuizResults();
+ }
+});
+
+function showQuizResults(){
+ const total=activeQuizQuestions.length;
+ document.getElementById("quizPlayArea").hidden=true;
+ document.getElementById("quizResultArea").hidden=false;
+ document.getElementById("quizResultLevelTag").textContent="مستوى الاختبار: "+levelNamesAr[activeQuizLevel];
+
+ const badge=document.getElementById("quizScoreBadge");
+ const title=document.getElementById("quizResultTitle");
+ const msg=document.getElementById("quizResultMessage");
+
+ badge.className="quiz-score-badge";
+ badge.textContent=`${quizScore} / ${total}`;
+
+ if(quizScore>=16){
+  badge.classList.add("score-green");
+  title.style.color="#177a3f";
+  title.textContent=(quizScore===total)?"ممتاز! العلامة الكاملة 🌟":"ممتاز جدًا! أداء رائع 🌿";
+  msg.textContent="ما شاء الله، إجاباتك متميزة وتدل على اطلاع جميل على القرآن والأحاديث وسير الشيوخ في الموقع.";
+ }else if(quizScore>=10){
+  badge.classList.add("score-orange");
+  title.style.color="#b86200";
+  title.textContent="جيد ومتوسط، وقريب من الممتاز 👍";
+  msg.textContent="نتيجة طيبة في مستوى "+levelNamesAr[activeQuizLevel]+"! راجع قسم سيرة الشيوخ والأحاديث والقرآن وجرّب مرة ثانية لتحقق نتيجة أعلى.";
+ }else{
+  badge.classList.add("score-red");
+  title.style.color="#b4231e";
+  title.textContent="عادي ومعوّض خير إن شاء الله 🤍";
+  msg.textContent="لا تشيل هم، الهدف هو التعلم والفائدة. تصفح أقسام نور وهداية ثم أعد الاختبار وستلاحظ الفرق بإذن الله.";
+ }
+}
+
+document.getElementById("quizRetryBtn")?.addEventListener("click",()=>startQuiz(activeQuizLevel));
 
 const hadiths=[
 {source:"البخاري ومسلم",title:"النية",text:"إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى."},
@@ -703,10 +1066,10 @@ document.getElementById("prayerList").innerHTML=prayerSteps.map((x,i)=>
 
 const duas=[
 ["دعاء الهداية","اللهم اهدني وسددني."],
-["دعاء العلم","رَبِّ زِدْنِي عِلْمًا."],
-["دعاء الدنيا والآرة","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ."],
-["دعاء المغفرة","رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ."],
-["دعاء الوالدين","رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا."],
+["دعاء العلم","رب زدني علمًا."],
+["دعاء الدنيا والآخرة","ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار."],
+["دعاء المغفرة","ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين."],
+["دعاء الوالدين","رب ارحمهما كما ربياني صغيرًا."],
 ["دعاء الثبات","يا مقلب القلوب ثبت قلبي على دينك."]
 ];
 
@@ -1167,26 +1530,16 @@ async function openSurah(number){
   const reason=offline
    ?"لا يوجد اتصال بالإنترنت. أعد الاتصال ثم أعد تحميل الآيات."
    :"تعذر تحميل نص الآيات من خدمات القرآن حاليًا. يمكنك تجربة تشغيل السورة كاملة؛ الصوت مستقل عن تحميل نص الآيات.";
-  document.getElementById("ayahList").innerHTML='<div class="notice">'+reason+'<br><button class="btn" onclick="openSurah('+number+')">إعادة المحاولة</button></div>';
+  document.getElementById("ayahList").innerHTML='<div class="notice">'+reason+'<br><button class="btn" type="button" onclick="openSurah('+number+')">إعادة المحاولة</button></div>';
   document.getElementById("playingLabel").textContent="يمكنك تجربة تشغيل السورة كاملة؛ الصوت مستقل عن تحميل نص الآيات.";
  }
-}
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
 }
 
 function renderAyahs(){
  const box=document.getElementById("ayahList");
  box.innerHTML="";
 
- if(currentSurah!==1&&currentSurah!==9){
+if(currentSurah!==1&&currentSurah!==9){
   const b=document.createElement("p");
   b.className="ayah-card";
   b.style.textAlign="center";
@@ -1298,15 +1651,15 @@ async function playAyah(number){
  await tryPlayCandidateQueue("تشغيل الآية "+number+" من سورة "+surahs[currentSurah-1][0]+" - "+reciterObj.name);
 }
 
-playSurahButton.addEventListener("click",playFullSurah);
+playSurahButton?.addEventListener("click",playFullSurah);
 
-audio.addEventListener("loadedmetadata",updateTimer);
-audio.addEventListener("timeupdate",updateTimer);
-audio.addEventListener("durationchange",updateTimer);
-audio.addEventListener("play",updateSurahButton);
-audio.addEventListener("pause",updateSurahButton);
+audio?.addEventListener("loadedmetadata",updateTimer);
+audio?.addEventListener("timeupdate",updateTimer);
+audio?.addEventListener("durationchange",updateTimer);
+audio?.addEventListener("play",updateSurahButton);
+audio?.addEventListener("pause",updateSurahButton);
 
-audio.addEventListener("ended",()=>{
+audio?.addEventListener("ended",()=>{
  updateTimer();
  if(audioMode==="surah"){
   document.getElementById("playingLabel").textContent="انتهت سورة "+surahs[currentSurah-1][0]+" كاملة 🌿";
@@ -1314,7 +1667,7 @@ audio.addEventListener("ended",()=>{
  }
 });
 
-audio.addEventListener("error",async()=>{
+audio?.addEventListener("error",async()=>{
  if(!audio.src)return;
  if(audioFallbackIndex+1<audioFallbackQueue.length){
   audioFallbackIndex++;
@@ -1328,27 +1681,26 @@ audio.addEventListener("error",async()=>{
  }
 });
 
-document.getElementById("prevAyah").onclick=()=>{
+document.getElementById("prevAyah")?.addEventListener("click",()=>{
  if(currentAyah>1)playAyah(currentAyah-1);
-};
+});
 
-document.getElementById("nextAyah").onclick=()=>{
- if(currentSurah&&currentAyah<surahs[currentSurah-1][1])playAyah(currentAyah+1);
-};
 
-document.getElementById("prevSurah").onclick=()=>{
+if(currentSurah&&currentAyah<surahs[currentSurah-1][1])playAyah(currentAyah+1);
+document.getElementById("nextAyah")?.addEventListener("click",()=>{
+});
+
+document.getElementById("prevSurah")?.addEventListener("click",()=>{
  if(currentSurah>1)openSurah(currentSurah-1);
-};
-
-document.getElementById("nextSurah").onclick=()=>{
+});
+document.getElementById("nextSurah")?.addEventListener("click",()=>{
  if(currentSurah&&currentSurah<114)openSurah(currentSurah+1);
-};
-
-document.getElementById("backSurahs").onclick=()=>{
+});
+document.getElementById("backSurahs")?.addEventListener("click",()=>{
  resetAudio();
  document.getElementById("surahReader").hidden=true;
  document.getElementById("quranWelcome").hidden=false;
-};
+});
 
 const translationCache=new Map();
 const originalTextNodes=new WeakMap();
@@ -1392,7 +1744,8 @@ function restoreArabic(){
  document.querySelectorAll("input[placeholder]").forEach(input=>{
   if(originalAttributes.has(input))input.placeholder=originalAttributes.get(input);
  });
- document.getElementById("translationStatus").textContent="تم اختيار العربية";
+ const st=document.getElementById("translationStatus");
+ if(st)st.textContent="تم اختيار العربية";
 }
 
 let translationRun=0;
@@ -1401,7 +1754,7 @@ async function translatePage(){
  const run=++translationRun;
  const status=document.getElementById("translationStatus");
  if(currentLanguage==="ar"){restoreArabic();return}
- status.textContent="جارٍ ترجمة الصفحة...";
+ if(status)status.textContent="جارٍ ترجمة الصفحة...";
  const nodes=collectTranslatable(document.body);
  let failed=false;
 
@@ -1425,7 +1778,7 @@ async function translatePage(){
  }
 
  if(run!==translationRun)return;
- status.textContent=failed?"بعض النصوص لم تترجم. تحقق من الاتصال.":"تمت الترجمة.";
+ if(status)status.textContent=failed?"بعض النصوص لم تترجم. تحقق من الاتصال.":"تمت الترجمة.";
 }
 
 const settingsButton=document.getElementById("settingsButton");
@@ -1455,6 +1808,20 @@ updateNetworkStatus();
 function storageGet(key){try{return localStorage.getItem(key)}catch(e){return null}}
 function storageSet(key,value){try{localStorage.setItem(key,value);return true}catch(e){return false}}
 function storageRemove(key){try{localStorage.removeItem(key)}catch(e){}}
+
+const themeKey="noorThemeMode";
+const themeBtn=document.getElementById("themeToggleBtn");
+function applyTheme(mode){
+ const isDark=mode==="dark";
+ document.body.classList.toggle("calm-dark",isDark);
+ if(themeBtn)themeBtn.textContent=isDark?"☀️ وضع نهاري":"🌙 وضع هادئ";
+}
+applyTheme(storageGet(themeKey)||"light");
+themeBtn?.addEventListener("click",()=>{
+ const next=document.body.classList.contains("calm-dark")?"light":"dark";
+ storageSet(themeKey,next);
+ applyTheme(next);
+});
 
 const notifySettingsKey="noorPrayerSettings";
 const khatmaKey="noorKhatmaProgress";
@@ -1514,10 +1881,12 @@ async function playAdhanSound(prayerLabel="الصلاة"){
  const titleSound=soundKey==="madinah"?"أذان المدينة المنورة":"أذان مكة المكرمة";
  const banner=document.getElementById("adhanAlertBanner");
  const bannerText=document.getElementById("adhanAlertText");
+ const statusEl=document.getElementById("adhanSoundStatus");
  if(banner&&bannerText){
   bannerText.textContent="🔊 "+titleSound+" — "+prayerLabel;
   banner.hidden=false;
  }
+ if(statusEl)statusEl.textContent="جارٍ تشغيل "+titleSound+"...";
 
  for(const url of urls){
   try{
@@ -1525,9 +1894,11 @@ async function playAdhanSound(prayerLabel="الصلاة"){
    adhanPlayer.src=url;
    adhanPlayer.currentTime=0;
    await adhanPlayer.play();
+   if(statusEl)statusEl.textContent="يعمل الآن: "+titleSound;
    return true;
   }catch(e){}
  }
+ if(statusEl)statusEl.textContent="تعذر التشغيل التلقائي لصوت الأذان؛ اضغط زر «تشغيل الأذان» في الشريط العلوي لتشغيله يدويًا.";
  return false;
 }
 
@@ -1538,6 +1909,8 @@ function stopAdhanSound(){
  }catch(e){}
  const banner=document.getElementById("adhanAlertBanner");
  if(banner)banner.hidden=true;
+ const statusEl=document.getElementById("adhanSoundStatus");
+ if(statusEl)statusEl.textContent="";
 }
 
 document.getElementById("testAdhanBtn")?.addEventListener("click",()=>{
@@ -1565,14 +1938,27 @@ function prayerDateTime(day,time){
  d.setHours(parts[0]||0,parts[1]||0,0,0);
  return d;
 }
+function renderTodayPrayersGrid(){
+ const grid=document.getElementById("todayPrayersGrid");
+ if(!grid||!prayerTimings?.today)return;
+ const now=new Date();
+ grid.innerHTML=prayerNames.map(([key,label])=>{
+  const dt=prayerDateTime(now,prayerTimings.today[key]);
+  const formatted=dt.toLocaleTimeString("ar-SA",{hour:"2-digit",minute:"2-digit"});
+  return `<div class="prayer-time-pill"><b>${label}</b><span>${formatted}</span></div>`;
+ }).join("");
+ grid.hidden=false;
+}
 async function refreshPrayerTimes(){
  const s=saveNotifySettings();
  const nameEl=document.getElementById("nextPrayerName");
  const countEl=document.getElementById("nextPrayerCountdown");
+ const grid=document.getElementById("todayPrayersGrid");
  if(!nameEl||!countEl)return;
  if(!s.lat||!s.lon){
   nameEl.textContent="حدّد موقعك من الإعدادات لعرض المواقيت";
   countEl.textContent="";
+  if(grid)grid.hidden=true;
   return;
  }
  try{
@@ -1582,6 +1968,7 @@ async function refreshPrayerTimes(){
    fetchPrayerTimings(new Date(today.getFullYear(),today.getMonth(),today.getDate()+1),s.lat,s.lon)
   ]);
   prayerTimings={today:t0,tomorrow:t1};
+  renderTodayPrayersGrid();
   updateNextPrayer();
  }catch(e){
   nameEl.textContent="تعذر جلب المواقيت المحفوظة حاليًا. تحقق من الاتصال.";
@@ -1628,7 +2015,7 @@ function checkScheduledReminders(now){
    if(now>=at&&now-at<60000){
     const k="adhan-"+today+"-"+key;
     if(storageGet(k)!=="1"){
-     showDeviceNotification("حان وقت صلاة "+label,"حيّ على الصلاة","noor-"+k);
+     showDeviceNotification("حان وقت صلاة "+label,"حيّ على الصلاة (اضغط لفتح التطبيق وتشغيل الأذان)","noor-"+k);
      playAdhanSound("حان وقت صلاة "+label);
      storageSet(k,"1");
     }
@@ -1778,7 +2165,10 @@ document.getElementById("languageSelect")?.addEventListener("change",async event
 (function initPwa(){
  const statusEl=document.getElementById("pwaStatus");
  const installBtn=document.getElementById("installPwaBtn");
+ const updateBanner=document.getElementById("updateBanner");
+ const reloadAppBtn=document.getElementById("reloadAppBtn");
  let deferredPrompt=null;
+ let refreshing=false;
 
  const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
 
@@ -1814,11 +2204,34 @@ document.getElementById("languageSelect")?.addEventListener("change",async event
   if(statusEl)statusEl.textContent="تم تثبيت تطبيق نور وهداية على الجهاز.";
  });
 
+ reloadAppBtn?.addEventListener("click",()=>{
+  window.location.reload();
+ });
+
  if("serviceWorker" in navigator&&window.isSecureContext){
-  navigator.serviceWorker.register("./sw.js").then(()=>{
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+   if(refreshing)return;
+   refreshing=true;
+   if(updateBanner)updateBanner.hidden=false;
+  });
+
+  navigator.serviceWorker.register("./sw.js").then(reg=>{
    if(statusEl&&!isStandalone){
     statusEl.textContent="تم تفعيل Service Worker بنجاح.";
    }
+   reg.update().catch(()=>{});
+   if(reg.waiting&&updateBanner){
+    updateBanner.hidden=false;
+   }
+   reg.addEventListener("updatefound",()=>{
+    const nw=reg.installing;
+    if(!nw)return;
+    nw.addEventListener("statechange",()=>{
+     if(nw.state==="installed"&&navigator.serviceWorker.controller&&updateBanner){
+      updateBanner.hidden=false;
+     }
+    });
+   });
   }).catch(()=>{
    if(statusEl&&!isStandalone){
     statusEl.textContent="تعذر تسجيل sw.js؛ تأكد من وجود sw.js بجانب index.html وتشغيله عبر خادم محلي أو HTTPS.";
